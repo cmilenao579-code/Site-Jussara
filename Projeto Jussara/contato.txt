@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jussara Zacaron Estética - Contato</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos Gerais (Identidade Unificada do Site) */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F5E6E3; /* Fundo Rosa Claro Queimado */
+            color: #443b39;
+            text-align: center;
+            padding-top: 90px; /* Espaço para o cabeçalho fixo */
+        }
+
+        h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #A07355; /* Marrom dourado terroso */
+            font-weight: 600;
+        }
+
+        /* ========================================================
+           CABEÇALHO E MENU TRÊS BARRINHAS CENTRALIZADO
+           ======================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #EAD5D1; /* Rosa queimado dos cards */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(160, 115, 85, 0.1);
+            z-index: 1000;
+            box-sizing: border-box;
+            padding: 0 20px;
+        }
+
+        .header-spacer {
+            width: 28px; 
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            color: #A07355;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        #menu-toggle {
+            display: none;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1002;
+            width: 28px;
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: #A07355;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .menu-links {
+            position: absolute;
+            top: 70px;
+            right: -100%;
+            width: 250px;
+            background-color: #EAD5D1;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -2px 5px 10px rgba(0,0,0,0.05);
+            transition: 0.4s ease-in-out;
+            border-radius: 0 0 0 15px;
+        }
+
+        .menu-links a {
+            padding: 20px;
+            text-decoration: none;
+            color: #443b39;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            border-bottom: 1px solid #dfc7c3;
+            text-align: right;
+            transition: 0.2s;
+        }
+
+        .menu-links a:hover {
+            background-color: #dfc7c3;
+            color: #A07355;
+        }
+
+        #menu-toggle:checked ~ .menu-links {
+            right: 0;
+        }
+
+        #menu-toggle:checked ~ .menu-icon span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        #menu-toggle:checked ~ .menu-icon span:nth-child(2) {
+            opacity: 0;
+        }
+        #menu-toggle:checked ~ .menu-icon span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ========================================================
+           ESTILOS DA SEÇÃO DE CONTATO
+           ======================================================== */
+        .contato-container {
+            padding: 20px;
+        }
+
+        .contato-container h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        /* Card principal de informações */
+        .contato-card {
+            width: 100%;
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #EAD5D1;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 2px 4px 12px rgba(160, 115, 85, 0.08);
+            box-sizing: border-box;
+        }
+
+        .contato-card h3 {
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .contato-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #443b39;
+            margin: 10px 0;
+        }
+
+        .ponto-referencia {
+            font-style: italic;
+            color: #6e5e5b;
+            font-size: 14px;
+            margin-bottom: 20px !important;
+        }
+
+        /* Estilização dos Botões de Redes/Canais */
+        .btn-contato {
+            display: block;
+            max-width: 280px;
+            margin: 15px auto;
+            padding: 12px 20px;
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(160, 115, 85, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-wpp {
+            background-color: #A07355; 
+        }
+
+        .btn-wpp:hover {
+            background-color: #855e43;
+            transform: translateY(-2px);
+        }
+
+        .btn-insta {
+            background-color: #B58263; 
+        }
+
+        .btn-insta:hover {
+            background-color: #9c6a4c;
+            transform: translateY(-2px);
+        }
+
+        /* ESTILO DO MAPA CONTÊINER */
+        .mapa-container {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden; /* Garante que o mapa respeite o arredondamento */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-spacer"></div>
+        
+        <a href="index.html" class="logo-text">Jussara Zacaron Estética</a>
+        
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        
+        <nav class="menu-links">
+            <a href="index.html">Página Inicial</a>
+            <a href="servicos.html">Nossos Serviços</a>
+            <a href="#produtos">Home Care</a>
+            <a href="#antes-depois">Antes & Depois</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <section class="contato-container">
+        <h2>Fale Conosco</h2>
+
+        <div class="contato-card">
+            <h3>Canais de Atendimento</h3>
+            <p>Entre em contato para agendar sua avaliação personalizada ou tirar dúvidas sobre os procedimentos.</p>
+            
+            <a href="https://api.whatsapp.com/send?phone=5517997828809&text=Olá! Vim pelo site e gostaria de agendar um horário." target="_blank" class="btn-contato btn-wpp">
+                Agendar via WhatsApp
+            </a>
+
+            <a href="https://www.instagram.com/juzacaronestetica?igsh=MTRiZXEyMWt0OGVmeA==" target="_blank" class="btn-contato btn-insta">
+                Siga-nos no Instagram
+            </a>
+
+            <p style="margin-top: 25px;"><strong>E-mail:</strong> zacaron.ju@gmail.com</p>
+        </div>
+
+        <div class="contato-card">
+            <h3>Nosso Endereço</h3>
+            <p><strong>SOUVIE DERMATOLOGIA E ESPECIALIDADES</strong></p>
+            <p>R. Capitão José Verdi, 4310 - Maria Candida</p>
+            <p>São José do Rio Preto - SP | CEP: 15020-050</p>
+            <p class="ponto-referencia">(Próximo ao Aeroporto)</p>
+            
+            <div class="mapa-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3729.176472289689!2d-49.4074218!3d-20.8245763!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94bd29ec6ea3db55%3A0x6b7ca3c34eb4634f!2sSouvie%20Dermatologia%20e%20Especialidades!5e0!3m2!1spt-BR!2sbr!4v1715978000000!5m2!1spt-BR!2sbr" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

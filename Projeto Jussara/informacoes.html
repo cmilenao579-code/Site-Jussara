@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jussara Zacaron Estética - Informações & Contato</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CONFIGURAÇÕES GERAIS - PALETA DE LUXO INTEGRADA */
+        :root {
+            --cor-fundo-claro: #F9F6F0;   /* Bege Off-white sofisticado */
+            --cor-fundo-card: #FFFFFF;    /* Fundo branco para os cards */
+            --cor-fundo-escuro: #6E4E47;  /* Marrom Assinatura profundo */
+            --cor-texto-escuro: #3B2E2A;  /* Café Profundo */
+            --cor-texto-claro: #F9F6F0;   /* Texto claro */
+            --cor-detalhe-dourado: #C5A880; /* Dourado fosco acetinado */
+            --fonte-titulo: 'Cinzel', serif;
+            --fonte-corpo: 'Montserrat', sans-serif;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--fonte-corpo);
+            background-color: var(--cor-fundo-claro);
+            color: var(--cor-texto-escuro);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.7;
+            padding-top: 100px;
+        }
+        h1, h2, h3, h4 {
+            font-family: var(--fonte-titulo);
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin: 0;
+        }
+        /* ANIMAÇÃO SUAVE */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up { animation: fadeInUp 1.2s ease-out forwards; }
+        
+        /* NAVBAR PREMIUM */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: rgba(249, 246, 240, 0.95);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 2000;
+            border-bottom: 1px solid rgba(110, 78, 71, 0.08);
+        }
+        .logo-box-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .logo-text {
+            font-family: var(--fonte-titulo);
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--cor-texto-escuro);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-menu a {
+            font-family: var(--fonte-titulo);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cor-texto-escuro);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--cor-detalhe-dourado);
+        }
+        .menu-toggle { display: none; }
+        .menu-icon { display: none; cursor: pointer; flex-direction: column; gap: 6px; }
+        .menu-icon span { display: block; width: 26px; height: 2px; background-color: var(--cor-texto-escuro); transition: 0.3s; }
+        
+        /* BOTÃO DE VOLTAR PREMIUM */
+        .btn-voltar-container {
+            max-width: 1000px;
+            margin: 30px auto 0 auto;
+            padding: 0 20px;
+        }
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--fonte-titulo);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cor-texto-escuro);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-voltar:hover {
+            color: var(--cor-detalhe-dourado);
+            transform: translateX(-4px);
+        }
+        
+        /* CABEÇALHO DE INFORMAÇÕES */
+        .info-header {
+            padding: 30px 20px 20px 20px;
+            text-align: center;
+        }
+        .info-header h1 {
+            font-size: 38px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--cor-texto-escuro);
+            letter-spacing: 3px;
+        }
+        .subtitulo-linha {
+            width: 80px;
+            height: 1px;
+            background-color: var(--cor-detalhe-dourado);
+            margin: 0 auto 25px auto;
+        }
+        .info-header p {
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto;
+            color: #55443F;
+            font-weight: 300;
+        }
+        
+        /* GRID DE INFORMAÇÕES */
+        .info-container {
+            max-width: 1000px;
+            margin: 20px auto 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .info-card {
+            background-color: var(--cor-fundo-card);
+            border: 1px solid rgba(110, 78, 71, 0.12);
+            border-radius: 6px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(110, 78, 71, 0.04);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            position: relative;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--cor-detalhe-dourado);
+            opacity: 0.7;
+            border-radius: 0 0 6px 6px;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cor-detalhe-dourado);
+            box-shadow: 0 20px 45px rgba(110, 78, 71, 0.1);
+        }
+        .info-card h3 {
+            font-size: 20px;
+            color: var(--cor-marrom);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .info-card p {
+            font-size: 14.5px;
+            color: #4A3C38;
+            font-weight: 300;
+            margin-bottom: 0;
+        }
+        .destaque-principal {
+            font-size: 28px;
+            font-family: var(--fonte-titulo);
+            color: var(--cor-texto-escuro);
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        /* SEÇÃO INTEGRADA DE CONTATO (WHATSAPP E INSTAGRAM) */
+        .contato-secao {
+            background-color: #F0EAE1;
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(110, 78, 71, 0.08);
+        }
+        .contato-secao h2 {
+            font-size: 30px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--cor-texto-escuro);
+        }
+        .contato-secao p {
+            font-size: 15px;
+            max-width: 550px;
+            margin: 0 auto 40px auto;
+            color: #55443F;
+            font-weight: 300;
+        }
+        .botoes-contato-flex {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .btn-canais {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--fonte-titulo);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 20px 40px;
+            min-width: 260px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(110, 78, 71, 0.06);
+        }
+        .btn-whats {
+            background-color: var(--cor-fundo-escuro);
+            color: var(--cor-texto-claro);
+            border: 1px solid var(--cor-fundo-escuro);
+        }
+        .btn-whats:hover {
+            background-color: transparent;
+            color: var(--cor-fundo-escuro);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(110, 78, 71, 0.15);
+        }
+        .btn-insta {
+            background-color: transparent;
+            color: var(--cor-texto-escuro);
+            border: 1px solid var(--cor-detalhe-dourado);
+        }
+        .btn-insta:hover {
+            background-color: var(--cor-detalhe-dourado);
+            color: var(--cor-texto-claro);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(197, 168, 128, 0.25);
+        }
+        
+        /* FOOTER DE ASSINATURA */
+        .footer-simples {
+            background-color: var(--cor-texto-escuro);
+            color: rgba(249, 246, 240, 0.6);
+            font-size: 12px;
+            text-align: center;
+            padding: 30px 20px;
+            letter-spacing: 1px;
+        }
+        
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                right: -100%;
+                width: 260px;
+                background-color: var(--cor-fundo-claro);
+                flex-direction: column;
+                gap: 0;
+                box-shadow: -5px 10px 20px rgba(110, 78, 71, 0.05);
+                border-radius: 0 0 0 10px;
+                transition: 0.4s ease;
+            }
+            .nav-menu li { width: 100%; border-bottom: 1px solid #F0EAE1; }
+            .nav-menu a { display: block; padding: 20px; text-align: right; }
+            .menu-icon { display: flex; }
+            #menu-checkbox:checked ~ .nav-menu { right: 0; }
+            #menu-checkbox:checked ~ .menu-icon span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            #menu-checkbox:checked ~ .menu-icon span:nth-child(2) { opacity: 0; }
+            #menu-checkbox:checked ~ .menu-icon span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            .info-header h1 { font-size: 30px; }
+            .btn-canais { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo-box-nav">
+            <span class="logo-text">Jussara Zacaron</span>
+        </a>
+
+        <input type="checkbox" id="menu-checkbox" class="menu-toggle">
+        <label for="menu-checkbox" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="servicos.html">Procedimentos</a></li>
+            <li><a href="informacoes.html">Informações</a></li>
+        </ul>
+    </nav>
+    <main class="fade-in-up">
+
+        <div class="btn-voltar-container">
+            <a href="index.html" class="btn-voltar">
+                &#8592; Voltar para o Início
+            </a>
+        </div>
+
+        <header class="info-header">
+            <h1>Informações</h1>
+            <div class="subtitulo-linha"></div>
+            <p>Esclareça suas dúvidas sobre a nossa dinâmica de atendimento e prepare-se para sua sessão exclusiva.</p>
+        </header>
+        
+        <section class="info-container">
+            <div class="info-card">
+                <h3>Agendamento</h3>
+                <span class="destaque-principal">50% de Sinal</span>
+                <p>Para garantir a exclusividade do seu horário e a preparação personalizada da sala, solicitamos o pagamento antecipado de 50% do valor da sessão no ato da reserva.</p>
+            </div>
+            <div class="info-card">
+                <h3>Horários</h3>
+                <span class="destaque-principal">08h às 18h</span>
+                <p>Nossos atendimentos ocorrem de forma rigorosamente pontual para assegurar sua total privacidade. Escolha o seu momento ideal dentro do nosso cronograma.</p>
+            </div>
+            <div class="info-card">
+                <h3>Localização</h3>
+                <span class="destaque-principal">São José do Rio Preto</span>
+                <p>Nesta clínica está estrategicamente localizada em um ambiente sofisticado, seguro e planejado para o seu máximo bem-estar em São José do Rio Preto - SP.</p>
+            </div>
+        </section>
+        
+        <section class="contato-secao">
+            <h2>Fale Conosco</h2>
+            <div class="subtitulo-linha"></div>
+            <p>Escolha o seu canal de preferência. Nossa equipe está pronta para desenhar o seu próximo passo de cuidado.</p>
+
+            <div class="botoes-contato-flex">
+                <a href="https://wa.me/5517997828809?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20agendamento." target="_blank" class="btn-canais btn-whats">
+                    Agendar via WhatsApp
+                </a>
+
+                <a href="https://www.instagram.com/juzacaronestetica" target="_blank" class="btn-canais btn-insta">
+                    Acompanhar no Instagram
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer-simples">
+        &copy; 2026 Jussara Zacaron Estética Avançada. Todos os direitos reservados.
+    </footer>
+</body>
+</html>
